@@ -5,321 +5,472 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Te41a</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #120f16;
-    --bg-2: #1a1420;
-    --fg: #f3f1f6;
-    --muted: #948da3;
-    --pink: #ff3e9a;
-    --blue: #3ec6ff;
-    --yellow: #ffe14d;
-    --line: rgba(243,241,246,0.12);
+    --bg: #0a0e1a;
+    --card: #10162a;
+    --card-2: #141b32;
+    --line: rgba(230,234,245,0.09);
+    --fg: #e8ebf5;
+    --muted: #7b84a0;
+    --blue: #5b7cfa;
+    --blue-dim: #3a4a8f;
+    --gold: #f2b84b;
+    --green: #3ecf8e;
   }
 
   *{ box-sizing: border-box; }
 
-  html, body{
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: 'Space Grotesk', sans-serif;
-    overflow-x: hidden;
-  }
+  html{ scroll-behavior: smooth; }
 
   body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', sans-serif;
     background-image:
-      radial-gradient(circle at 15% 20%, rgba(255,62,154,0.10), transparent 40%),
-      radial-gradient(circle at 85% 80%, rgba(62,198,255,0.10), transparent 40%);
+      radial-gradient(ellipse at 20% 0%, rgba(91,124,250,0.12), transparent 55%),
+      radial-gradient(ellipse at 90% 30%, rgba(91,124,250,0.06), transparent 50%);
   }
 
-  .scanlines{
-    pointer-events: none;
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    opacity: 0.035;
-    background: repeating-linear-gradient(
-      to bottom,
-      #fff 0px,
-      #fff 1px,
-      transparent 1px,
-      transparent 3px
-    );
+  .wrap{
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 40px);
   }
 
-  header{
+  nav{
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(10,14,26,0.75);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav .wrap{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .brand{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+
+  .brand svg{ display:block; }
+
+  .menu-btn{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  section{
+    padding: 56px 0;
+  }
+
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 28px clamp(20px, 5vw, 64px) 0;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-
-  header .status::before{
-    content: "●";
-    color: var(--yellow);
-    margin-right: 6px;
-    animation: blink 1.6s steps(2) infinite;
-  }
-
-  @keyframes blink{
-    50%{ opacity: 0.2; }
-  }
-
-  main{
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 40px clamp(20px, 5vw, 64px) 100px;
-    position: relative;
-  }
-
-  .tag-row{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 28px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-  }
-
-  .tag{
-    border: 1px solid var(--line);
-    padding: 5px 10px;
-    border-radius: 999px;
-    color: var(--muted);
-  }
-
-  .tag.hot{
-    border-color: var(--pink);
-    color: var(--pink);
+    margin-bottom: 18px;
   }
 
   h1{
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(4rem, 16vw, 11rem);
-    line-height: 0.85;
-    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.6rem, 9vw, 3.6rem);
+    line-height: 1.05;
     letter-spacing: -0.02em;
-    position: relative;
-    width: fit-content;
-    cursor: default;
-    user-select: none;
+    margin: 0 0 20px;
   }
 
-  h1 .glitch-layer{
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%;
-    opacity: 0;
-  }
+  h1 .accent{ color: var(--blue); }
 
-  h1:hover .glitch-layer,
-  h1.tick .glitch-layer{
-    opacity: 1;
-  }
-
-  h1:hover .g1, h1.tick .g1{
-    color: var(--pink);
-    animation: glitch-1 0.5s steps(2, end) infinite;
-    mix-blend-mode: screen;
-  }
-  h1:hover .g2, h1.tick .g2{
-    color: var(--blue);
-    animation: glitch-2 0.5s steps(2, end) infinite;
-    mix-blend-mode: screen;
-  }
-
-  @keyframes glitch-1{
-    0%{ clip-path: inset(0 0 85% 0); transform: translate(-2px,-1px); }
-    30%{ clip-path: inset(10% 0 60% 0); transform: translate(2px,1px); }
-    60%{ clip-path: inset(70% 0 5% 0); transform: translate(-3px,1px); }
-    100%{ clip-path: inset(40% 0 40% 0); transform: translate(1px,-2px); }
-  }
-  @keyframes glitch-2{
-    0%{ clip-path: inset(20% 0 40% 0); transform: translate(2px,1px); }
-    35%{ clip-path: inset(60% 0 10% 0); transform: translate(-2px,-1px); }
-    70%{ clip-path: inset(5% 0 80% 0); transform: translate(3px,0px); }
-    100%{ clip-path: inset(45% 0 30% 0); transform: translate(-1px,2px); }
-  }
-
-  .subtitle{
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--blue);
-    font-size: clamp(0.85rem, 2vw, 1rem);
-    margin-top: 18px;
-    letter-spacing: 0.03em;
-  }
-
-  .bio{
-    max-width: 560px;
-    margin-top: 32px;
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
+  .lede{
+    color: var(--muted);
+    font-size: 1.05rem;
     line-height: 1.6;
-    color: var(--fg);
+    max-width: 46ch;
+    margin: 0 0 32px;
   }
 
-  .bio .accent{
-    color: var(--yellow);
-  }
-
-  .actions{
-    margin-top: 44px;
+  .cta-row{
     display: flex;
+    align-items: center;
     gap: 14px;
-    flex-wrap: wrap;
   }
 
-  .btn{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    letter-spacing: 0.04em;
+  .btn-primary{
+    background: var(--blue);
+    color: #fff;
     text-decoration: none;
-    padding: 14px 22px;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 14px 24px;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
-
-  .btn.primary{
-    background: var(--fg);
-    color: var(--bg);
-    font-weight: 600;
-  }
-
-  .btn.primary:hover{
+  .btn-primary:hover{
     transform: translateY(-2px);
-    box-shadow: 0 0 0 2px var(--pink), 0 0 24px rgba(255,62,154,0.35);
+    box-shadow: 0 10px 30px -8px rgba(91,124,250,0.6);
   }
 
-  .btn.ghost{
+  .btn-circle{
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--card-2);
     border: 1px solid var(--line);
+    color: var(--fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .stat-card{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+  }
+
+  .stat-head{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+
+  .stat-head .icon{
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: rgba(242,184,75,0.15);
+    color: var(--gold);
+    display: flex; align-items:center; justify-content:center;
+    font-size: 14px;
+  }
+
+  .stat-number{
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.4rem, 9vw, 3.2rem);
+    color: var(--gold);
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  .stat-sub{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+
+  .status-pill{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(62,207,142,0.12);
+    color: var(--green);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    margin-top: 20px;
+  }
+  .status-pill::before{
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  .mini-stats{
+    display: flex;
+    gap: 32px;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .mini-stats div b{
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+  }
+  .mini-stats div span{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .feature{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 18px;
+  }
+
+  .feature .icon-badge{
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(91,124,250,0.15);
+    color: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    font-size: 18px;
+  }
+
+  .feature h3{
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.15rem;
+    margin: 0 0 8px;
+  }
+
+  .feature p{
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .feature .tagline{
+    color: var(--green);
+    font-weight: 700;
+    margin-top: 14px;
+  }
+  .feature .tagline span{
+    color: var(--muted);
+    font-weight: 400;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+
+  .faq-item{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .faq-q{
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--fg);
+    text-align: left;
+    padding: 20px 22px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .faq-q .plus{
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--card-2);
+    display: flex; align-items:center; justify-content:center;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+    font-size: 16px;
     color: var(--muted);
   }
 
-  .btn.ghost:hover{
-    border-color: var(--blue);
+  .faq-item.open .faq-q .plus{
+    transform: rotate(45deg);
     color: var(--blue);
   }
 
-  .marquee{
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    border-top: 1px solid var(--line);
-    background: var(--bg-2);
+  .faq-a{
+    max-height: 0;
     overflow: hidden;
-    padding: 10px 0;
-    z-index: 10;
+    transition: max-height 0.3s ease;
   }
 
-  .marquee-track{
-    display: flex;
-    width: max-content;
-    animation: scroll 22s linear infinite;
+  .faq-a p{
+    margin: 0;
+    padding: 0 22px 20px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
   }
 
-  .marquee span{
+  footer{
+    padding: 40px 0 60px;
+    text-align: center;
+    color: var(--muted);
     font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
-    color: var(--muted);
-    padding: 0 22px;
-    white-space: nowrap;
   }
 
-  .marquee span.pink{ color: var(--pink); }
-  .marquee span.blue{ color: var(--blue); }
-
-  @keyframes scroll{
-    from{ transform: translateX(0); }
-    to{ transform: translateX(-50%); }
-  }
+  footer a{ color: var(--blue); text-decoration: none; }
 
   @media (prefers-reduced-motion: reduce){
-    *, *::before, *::after{
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-    }
+    *{ transition: none !important; }
   }
 
   a:focus-visible, button:focus-visible{
     outline: 2px solid var(--blue);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
 </style>
 </head>
 <body>
 
-<div class="scanlines"></div>
-
-<header>
-  <span class="status">online</span>
-  <span>личная страница</span>
-</header>
-
-<main>
-  <div class="tag-row">
-    <span class="tag hot">#te41a</span>
-    <span class="tag">#irl</span>
-    <span class="tag">#brainrot_core</span>
-    <span class="tag">#personal_site</span>
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M2 12h5l2-7 4 14 2-7h7" stroke="#5b7cfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Te41a
+    </div>
+    <a class="menu-btn" href="#faq" aria-label="FAQ">☰</a>
   </div>
+</nav>
 
-  <h1 id="name">
-    TE41A
-    <span class="glitch-layer g1" aria-hidden="true">TE41A</span>
-    <span class="glitch-layer g2" aria-hidden="true">TE41A</span>
-  </h1>
+<div class="wrap">
 
-  <div class="subtitle">// наведи на имя</div>
+  <section id="hero">
+    <div class="eyebrow"><span>01 / ГЛАВНАЯ</span><span>ONLINE</span></div>
+    <h1>Не сплю,<br>пока не выбью <span class="accent">ауру.</span></h1>
+    <p class="lede">
+      Про в <strong style="color:var(--fg)">Murder Mystery 2</strong>. Найфы, ауры, клипы —
+      если это про тебя, тебе сюда. Остальное в TikTok.
+    </p>
+    <div class="cta-row">
+      <a class="btn-primary" href="https://www.tiktok.com/@steala_brainot" target="_blank" rel="noopener">
+        Смотреть TikTok
+      </a>
+      <a class="btn-circle" href="#stats" aria-label="Листать вниз">→</a>
+    </div>
+  </section>
 
-  <p class="bio">
-    Живу в интернете, говорю мемами, иногда выхожу на улицу.
-    Это моя личная страница — <span class="accent">заменю на настоящее био</span>,
-    когда решу, как хочу себя описать. Пока что просто вайб.
-  </p>
+  <section id="stats" style="padding-top:0;">
+    <div class="stat-card">
+      <div class="stat-head">
+        <span class="icon">★</span>
+        Личный рекорд
+      </div>
+      <div class="stat-number">1,000+</div>
+      <div class="stat-sub">часов в MM2 · счётчик неофициальный</div>
 
-  <div class="actions">
-    <a class="btn primary" href="https://www.tiktok.com/@steala_brainot" target="_blank" rel="noopener">
-      ▶ TikTok @steala_brainot
-    </a>
-    <a class="btn ghost" href="#">
-      + добавить ещё соцсеть
-    </a>
-  </div>
-</main>
+      <span class="status-pill">на связи · TikTok активен</span>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span class="pink">TE41A</span>
-    <span>ЛИЧНЫЙ ПРОЕКТ</span>
-    <span class="blue">STATUS: ONLINE</span>
-    <span>СДЕЛАНО НА КОЛЕНКЕ И С ЛЮБОВЬЮ</span>
-    <span class="pink">TE41A</span>
-    <span>ЛИЧНЫЙ ПРОЕКТ</span>
-    <span class="blue">STATUS: ONLINE</span>
-    <span>СДЕЛАНО НА КОЛЕНКЕ И С ЛЮБОВЬЮ</span>
-  </div>
+      <div class="mini-stats">
+        <div><b>@steala_brainot</b><span>TIKTOK</span></div>
+        <div><b>MM2</b><span>ОСНОВНАЯ ИГРА</span></div>
+        <div><b>Te41a</b><span>НИКНЕЙМ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="eyebrow"><span>02 / О МНЕ</span><span></span></div>
+
+    <div class="feature">
+      <div class="icon-badge">🔪</div>
+      <h3>Играю в Murder Mystery 2</h3>
+      <p>Найфы, раунды, вечный поиск ауры — если ты тоже в теме, мы уже друзья.</p>
+      <div class="tagline">Онлайн когда угодно <span>· не по расписанию</span></div>
+    </div>
+
+    <div class="feature">
+      <div class="icon-badge">🎬</div>
+      <h3>Клипы в TikTok</h3>
+      <p>Иногда выкладываю моменты из игры и не только — заходи, подписывайся, пиши.</p>
+      <div class="tagline">@steala_brainot <span>· живая лента</span></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="eyebrow"><span>03 / FAQ</span><span></span></div>
+    <h2 style="font-family:'Manrope',sans-serif; font-weight:800; font-size:1.8rem; margin:0 0 24px;">
+      Частые вопросы.
+    </h2>
+
+    <div class="faq-item">
+      <button class="faq-q" data-target="a1">
+        Ты правда хорош в MM2? <span class="plus">+</span>
+      </button>
+      <div class="faq-a" id="a1"><p>Да, я реально хорошо играю в MM2.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" data-target="a2">
+        Где смотреть твои клипы? <span class="plus">+</span>
+      </button>
+      <div class="faq-a" id="a2"><p>Смотреть мои клипы в ТТ. Ссылка на канал: <a href="https://www.tiktok.com/@steala_brainot" target="_blank" rel="noopener">@steala_brainot</a>.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" data-target="a3">
+        Это настоящий сайт? <span class="plus">+</span>
+      </button>
+      <div class="faq-a" id="a3"><p>Да, это настоящий сайт.</p></div>
+    </div>
+  </section>
+
 </div>
 
+<footer>
+  te41a · сделано с любовью и без баллансировки как в игре
+</footer>
+
 <script>
-  // периодический glitch-триггер на имя, даже без наведения
-  const nameEl = document.getElementById('name');
-  setInterval(() => {
-    nameEl.classList.add('tick');
-    setTimeout(() => nameEl.classList.remove('tick'), 350);
-  }, 4500);
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const answer = document.getElementById(btn.dataset.target);
+      const isOpen = item.classList.contains('open');
+
+      document.querySelectorAll('.faq-item.open').forEach(openItem => {
+        openItem.classList.remove('open');
+        openItem.querySelector('.faq-a').style.maxHeight = null;
+      });
+
+      if(!isOpen){
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
 </script>
 
 </body>
